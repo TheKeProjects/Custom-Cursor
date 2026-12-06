@@ -46,6 +46,7 @@ public:
 
     // ── Schemes of the category (DisplaySchemes) ──
     std::wstring schemeSearch;              // SchemeSearchBox: name or relative path
+    bool onlyNotInstalled = false;          // the "Not installed" toggle next to the search box
     std::vector<const Models::CursorScheme*> ShownSchemes() const;
     // DisplaySchemes(_currentCategory): the selection cleared, the installed state read again, the
     // cards coming in again

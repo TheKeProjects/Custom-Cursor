@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Versión](https://img.shields.io/badge/Versión-2.1.0-success)](https://github.com/TheKeProjects/Custom-Cursor/releases/latest/download/CustomCursor.exe)
+[![Versión](https://img.shields.io/badge/Versión-3.0.1.0-success)](https://github.com/TheKeProjects/Custom-Cursor/releases/latest/download/CustomCursor.exe)
 [![Plataforma](https://img.shields.io/badge/Plataforma-Windows-informational)](https://www.microsoft.com/windows)
 [![Estado](https://img.shields.io/badge/Estado-Activo-brightgreen)](https://github.com/TheKeProjects/Custom-Cursor)
 
@@ -51,6 +51,9 @@ Si encuentras algún problema, por favor [crea un issue](https://github.com/TheK
 
 | Versión | Características | Estado |
 | :--- | :--- | :--- |
+| 3.0.1.0 | Nuevos cursores (Sanrio, Chiikawa, Animales, Pusheen, Sonic y Neru), botón para mostrar solo los no instalados y versiones con cuatro números | ✅ Estable |
+| 3.0.0 | Reescrita en C++ con un diseño nuevo, temas de temporada, idiomas (inglés, español, francés e italiano), buscador y vistas previas animadas | ✅ Estable |
+| 2.1.0 | Agregado un cursor de Wii y la actualización manual, arreglado un error al instalar los cursores | ✅ Estable |
 | 2.0.2 | Agregado un cursor de sabrina carpenter | ✅ Estable |
 | 2.0.1 | Arreglados errores y agregados nuevos cursores | ✅ Estable |
 | 2.0.0 | Se ha actualizado por completo el código y arreglado errores | ✅ Estable |

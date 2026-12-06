@@ -3,7 +3,7 @@
 #include <string>
 
 // Services\UpdateService.cs (on the Inazuma Eleven VR Save Editor's C++ UpdateService): version.txt and
-// changelog.txt from the GitHub repository (Config::GitHub), the release zip CustomCursorv<x-y-z>.zip
+// changelog.txt from the GitHub repository (Config::GitHub), the release zip CustomCursorv<x-y-z-w>.zip
 // (automatic update) or the bare exe (manual update) from its latest release, and GameBanana (off
 // while Config::GameBanana::ToolId is 0). Every function blocks: call them from worker threads.
 namespace CustomCursor::Services::Updates {

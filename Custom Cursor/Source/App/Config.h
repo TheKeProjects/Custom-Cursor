@@ -62,7 +62,7 @@ inline constexpr bool CursorFullAnimation = false;
 
 // ── Updates (Services\UpdateService.cs, AppVersion.cs) ──────────────────────
 // version.txt and changelog.txt at the root of `Branch` (raw.githubusercontent.com). Each release
-// carries the zip CustomCursorv<x-y-z>.zip (ZipPrefix + the version with dashes, the exe inside:
+// carries the zip CustomCursorv<x-y-z-w>.zip (ZipPrefix + the version with dashes, the exe inside:
 // the automatic update) and the bare exe (LatestExeUrl: the manual update)
 namespace GitHub {
 inline constexpr const wchar_t* Owner = L"TheKeProjects";

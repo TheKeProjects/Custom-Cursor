@@ -45,6 +45,8 @@ categories_all = Toutes
 # ── Thèmes et cartes ──
 schemes_title = Thèmes de curseurs
 schemes_search = Rechercher des thèmes...
+schemes_not_installed = Non installés
+schemes_not_installed_tooltip = Afficher uniquement les thèmes qui ne sont pas encore installés
 schemes_empty = Aucun thème de curseurs dans cette catégorie
 card_cursors_one = {0} curseur
 card_cursors_many = {0} curseurs

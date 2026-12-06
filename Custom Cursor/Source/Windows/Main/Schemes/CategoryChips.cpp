@@ -29,8 +29,11 @@ float SchemesView::CategoryChips(UI::Ui& ui, const Rect& r, double shownAt) {
     TextStyle number = Kit::Style(10.5f, DWRITE_FONT_WEIGHT_BOLD, false, HAlign::Center);
     number.valign = VAlign::Center;
 
-    // The layout: the first row leaves room for the search box
+    // The layout: the first row leaves room for the "Not installed" toggle and the search box
     const float searchW = std::min(kSearchW, r.w * 0.35f);
+    const std::wstring toggleText = Loc::Get("schemes_not_installed");
+    const float toggleW = std::ceil(ui.g.Measure(toggleText, name).w) + 48.f;
+    const Rect toggle{ r.R() - searchW - 8.f - toggleW, r.y, toggleW, kChipH };
     std::vector<Chip> chips;
     float x = r.x, y = r.y;
     for (const std::wstring& category : state.ShownCategories()) {
@@ -38,7 +41,7 @@ float SchemesView::CategoryChips(UI::Ui& ui, const Rect& r, double shownAt) {
         chip.name = category == Config::AllCategory ? Loc::Get("categories_all") : category;
         chip.count = std::to_wstring(state.SchemeCount(category));
         const float w = std::ceil(ui.g.Measure(chip.name, name).w) + 2.f + std::ceil(ui.g.Measure(chip.count, number).w) + 40.f;
-        const float limit = y == r.y ? r.R() - searchW - 12.f : r.R();
+        const float limit = y == r.y ? toggle.x - 12.f : r.R();
         if (x + w > limit && x > r.x) {
             x = r.x;
             y += kChipH + kGap;
@@ -48,6 +51,30 @@ float SchemesView::CategoryChips(UI::Ui& ui, const Rect& r, double shownAt) {
         x += w + kGap;
     }
     Kit::SearchBox(ui, ui.MakeId("scheme-search"), { r.R() - searchW, r.y - 2.f, searchW, Kit::kSearchHeight }, state.schemeSearch, Loc::Get("schemes_search"));
+
+    // "Not installed": a chip that, switched on (accent fill), leaves only the schemes not installed yet
+    {
+        M::Motion::Enter enter(ui, M::Motion::Stagger(ui, shownAt + 0.12, 0, 0.025f, 0.35f, 24), 8.f);
+        const UI::Id id = ui.MakeId("chip-not-installed");
+        const UI::Interaction it = ui.Interact(id, toggle);
+        if (it.hovered) ui.SetCursor(IDC_HAND);
+        ui.Tooltip(id, Loc::Get("schemes_not_installed_tooltip"));
+        const M::Motion::Feedback fb = M::Motion::Hover(ui, id, it.hovered, it.held);
+        const bool on = state.onlyNotInstalled;
+        ui.PushScale(1.f + 0.03f * fb.hover - 0.04f * fb.press, toggle.CX(), toggle.CY());
+        if (on) {
+            ui.g.GlowRound(toggle, kChipH * 0.5f, Kit::Palette::AccentLight, 10.f, 0.35f);
+            Kit::FillAccent(ui, toggle, kChipH * 0.5f, 0.15f * fb.hover);
+        } else {
+            ui.g.Border(toggle, kChipH * 0.5f, Lerp(Argb(0x12FFFFFF), Argb(0x24FFFFFF), fb.hover), Lerp(Kit::Palette::PanelBorder, Kit::Palette::CardHoverBorder, fb.hover), 1.f);
+        }
+        const Color ink = on ? Colors::White : Lerp(Kit::Palette::TextSecondary, Kit::Palette::TextPrimary, fb.hover);
+        M::DrawIcon(ui.g, on ? M::Icon::CheckboxMarked : M::Icon::CheckboxBlankOutline, toggle.x + 21.f, toggle.CY(), 16.f, ink);
+        ui.g.Text(toggleText, { toggle.x + 34.f, toggle.y, toggle.w - 40.f, kChipH }, ink, name);
+        ui.PopTransform();
+        if (it.clicked) state.onlyNotInstalled = !state.onlyNotInstalled;
+    }
+
     const std::vector<std::wstring> categories = state.ShownCategories();
 
     // The highlight slides (and stretches) to the chip shown

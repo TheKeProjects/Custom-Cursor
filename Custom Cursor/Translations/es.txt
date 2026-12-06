@@ -45,6 +45,8 @@ categories_all = Todas
 # ── Esquemas y tarjetas ──
 schemes_title = Esquemas de cursores
 schemes_search = Buscar esquemas...
+schemes_not_installed = No instalados
+schemes_not_installed_tooltip = Mostrar solo los esquemas que aún no están instalados
 schemes_empty = No hay esquemas de cursor en esta categoría
 card_cursors_one = {0} cursor
 card_cursors_many = {0} cursores

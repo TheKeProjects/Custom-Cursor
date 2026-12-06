@@ -8,6 +8,17 @@ namespace CustomCursor::Services::Changelog {
 
 const std::vector<Entry>& Entries() {
     static const std::vector<Entry> entries = {
+        { L"3.0.1.0", L"| 06/12/26", {
+            L"## Additions",
+            L"- Added the Sanrio section: Cinnamoroll, Kuromi and Pompompurin",
+            L"- Added the Chiikawa section: Chiikawa, Hachiware, Kurimanju and Rakko",
+            L"- Added the Animales section: Axolotl, Duck, Fish and Seal",
+            L"- Added the Pusheen and Sonic sections",
+            L"- Added a Neru Cursor to Vocaloid",
+            L"- New \"Not installed\" button next to the search box: shows only the schemes not installed yet",
+            L"## Other",
+            L"- Versions now have four numbers (3.0.1.0)",
+        } },
         { L"3.0.0", L"| 09/11/26", {
             L"## Redesigns",
             L"- New look: a side bar with animated navigation, banners and redrawn menus",

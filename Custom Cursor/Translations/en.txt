@@ -49,6 +49,8 @@ categories_all = All
 # ── Schemes (the right panel and the cards) ──
 schemes_title = Cursor Schemes
 schemes_search = Search schemes...
+schemes_not_installed = Not installed
+schemes_not_installed_tooltip = Show only the schemes that aren't installed yet
 schemes_empty = No cursor schemes found in this category
 card_cursors_one = {0} cursor
 card_cursors_many = {0} cursors

@@ -1,3 +1,14 @@
+3.0.1.0 | 06/12/26
+## Additions
+- Added the Sanrio section: Cinnamoroll, Kuromi and Pompompurin
+- Added the Chiikawa section: Chiikawa, Hachiware, Kurimanju and Rakko
+- Added the Animales section: Axolotl, Duck, Fish and Seal
+- Added the Pusheen and Sonic sections
+- Added a Neru Cursor to Vocaloid
+- New "Not installed" button next to the search box: shows only the schemes not installed yet
+## Other
+- Versions now have four numbers (3.0.1.0)
+
 3.0.0 | 09/11/26
 ## Redesigns
 - New look: a side bar with animated navigation, banners and redrawn menus

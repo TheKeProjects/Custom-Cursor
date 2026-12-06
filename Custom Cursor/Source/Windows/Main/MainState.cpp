@@ -93,6 +93,7 @@ std::vector<const Models::CursorScheme*> MainState::ShownSchemes() const {
     std::vector<const Models::CursorScheme*> shown;
     const std::wstring search = Text::Trim(schemeSearch);
     const auto matches = [&](const Models::CursorScheme& s) {
+        if (onlyNotInstalled && IsInstalled(s)) return false;
         return search.empty() || Text::Contains(s.name, search, true) || Text::Contains(s.relativePath, search, true);
     };
     for (const auto& category : categories) {
